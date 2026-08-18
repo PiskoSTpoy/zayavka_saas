@@ -1,0 +1,266 @@
+<title>Росилка — рассыльщик заявок под ключ</title>
+<style>
+  :root {
+    --bg:#F6F7F3; --cell:#FFFFFF; --ink:#111310; --mute:#565B52; --micro:#62675C;
+    --line:rgba(17,19,16,.14); --line-soft:rgba(17,19,16,.08);
+    --acc:#A8E10C; --acc-ink:#3E6900; --side:#101210;
+    --mono:ui-monospace,"JetBrains Mono",Consolas,"Cascadia Mono",Menlo,monospace;
+    --sans:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --shadow: 0 1px 0 rgba(17,19,16,.03);
+  }
+  :root[data-theme="dark"] {
+    --bg:#0E100D; --cell:#171A15; --ink:#F0F2ED; --mute:#A8AEA0; --micro:#8C9284;
+    --line:rgba(240,242,237,.14); --line-soft:rgba(240,242,237,.08);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg:#0E100D; --cell:#171A15; --ink:#F0F2ED; --mute:#A8AEA0; --micro:#8C9284;
+      --line:rgba(240,242,237,.14); --line-soft:rgba(240,242,237,.08);
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans); font-size:16px; line-height:1.55; -webkit-font-smoothing:antialiased; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  h1,h2,h3 { margin:0; font-weight:800; letter-spacing:-.02em; text-wrap:balance; }
+  p { margin:0; }
+  a { color: inherit; }
+  .lbl { font-family:var(--mono); font-size:11.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--micro); }
+  .lbl .dot { display:inline-block; width:6px; height:6px; background:var(--acc); margin-right:8px; }
+  code { font-family:var(--mono); background:var(--line-soft); padding:2px 6px; border-radius:4px; font-size:.92em; }
+
+  /* ---------- top bar ---------- */
+  .topbar { border-bottom:1px solid var(--line); }
+  .topbar-in { display:flex; align-items:center; justify-content:space-between; padding:20px 0; }
+  .logo { font-family:var(--mono); font-weight:700; font-size:15px; display:flex; align-items:center; gap:8px; }
+  .logo .sq { width:10px; height:10px; background:var(--acc); }
+  .topnav { display:flex; gap:28px; font-size:14.5px; color:var(--mute); }
+  .btn { display:inline-flex; align-items:center; gap:8px; font-family:var(--mono); font-size:13px; letter-spacing:.04em; padding:11px 18px; border:1px solid var(--line); background:transparent; text-decoration:none; }
+  .btn-primary { background:var(--acc); color:#16210A; border-color:var(--acc); font-weight:700; }
+
+  /* ---------- ticker ---------- */
+  .ticker { border-top:1px solid var(--line); border-bottom:1px solid var(--line); overflow:hidden; background:var(--cell); }
+  .ticker .track { display:flex; width:max-content; animation: tick 34s linear infinite; }
+  .ticker span { display:inline-flex; align-items:center; gap:14px; padding:12px 28px 12px 14px; font-family:var(--mono); font-size:12.5px; color:var(--mute); border-right:1px solid var(--line); white-space:nowrap; }
+  .ticker span::before { content:""; width:7px; height:7px; background:var(--acc); flex:none; }
+  .ticker b { color:var(--ink); font-weight:700; }
+  @keyframes tick { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+  @media (prefers-reduced-motion: reduce) { .ticker .track { animation:none; overflow-x:auto; } }
+
+  /* ---------- hero ---------- */
+  .hero { padding: 88px 0 64px; display:grid; grid-template-columns: 1.15fr .85fr; gap:56px; align-items:start; }
+  .hero h1 { font-size: clamp(38px,5vw,58px); line-height:1.04; }
+  .hero .lead { margin-top:22px; font-size:19px; color:var(--mute); max-width:52ch; }
+  .hero-cta { margin-top:34px; display:flex; gap:14px; flex-wrap:wrap; align-items:center; }
+  .hero-note { margin-top:14px; font-size:13px; color:var(--micro); font-family:var(--mono); }
+  .hero-panel { border:1px solid var(--line); background:var(--cell); }
+  .hp-row { display:flex; justify-content:space-between; padding:16px 18px; border-bottom:1px solid var(--line-soft); font-size:14px; }
+  .hp-row:last-child { border-bottom:none; }
+  .hp-row .k { color:var(--micro); font-family:var(--mono); font-size:12px; text-transform:uppercase; letter-spacing:.06em; }
+  .hp-row .v { font-weight:700; }
+  .hp-row .v.live { color:var(--acc-ink); }
+
+  /* ---------- gridline sections ---------- */
+  .section { padding: 72px 0; border-top:1px solid var(--line); }
+  .head { margin-bottom:40px; }
+  .head h2 { font-size: clamp(26px,3.4vw,36px); margin-top:10px; }
+  .head .lead-s { margin-top:14px; color:var(--mute); font-size:16.5px; max-width:62ch; }
+
+  .grid3 { display:grid; grid-template-columns:repeat(3,1fr); border:1px solid var(--line); }
+  .cell { background:var(--cell); padding:28px 26px; border-right:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .grid3 .cell:nth-child(3n) { border-right:none; }
+  .cell .idx { font-family:var(--mono); font-size:12px; color:var(--micro); }
+  .cell h3 { font-size:18.5px; margin-top:12px; font-weight:700; }
+  .cell p { margin-top:10px; color:var(--mute); font-size:14.5px; }
+  .cell .status { display:inline-block; margin-top:14px; font-family:var(--mono); font-size:11px; letter-spacing:.06em; padding:4px 9px; text-transform:uppercase; }
+  .status.live { background:#E6F6C8; color:#3E6900; }
+  .status.soon { background:#EAECE6; color:#565B52; }
+  :root[data-theme="dark"] .status.live { background:#22331A; color:#B7EE6E; }
+  :root[data-theme="dark"] .status.soon { background:#20221D; color:#A8AEA0; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .status.live { background:#22331A; color:#B7EE6E; }
+    :root:not([data-theme="light"]) .status.soon { background:#20221D; color:#A8AEA0; }
+  }
+
+  /* ---------- flow ---------- */
+  .flow { display:grid; grid-template-columns:repeat(4,1fr); border:1px solid var(--line); }
+  .fstep { background:var(--cell); padding:26px 22px; border-right:1px solid var(--line); position:relative; }
+  .flow .fstep:last-child { border-right:none; }
+  .fstep .n { font-family:var(--mono); font-size:26px; font-weight:800; color:var(--acc-ink); }
+  .fstep h3 { font-size:15.5px; margin-top:10px; font-weight:700; }
+  .fstep p { margin-top:8px; font-size:13.5px; color:var(--mute); }
+
+  /* ---------- channels ---------- */
+  .chan-row { display:flex; gap:1px; background:var(--line); border:1px solid var(--line); flex-wrap:wrap; }
+  .chan { flex:1; min-width:200px; background:var(--cell); padding:24px; }
+  .chan .lbl { margin-bottom:8px; }
+  .chan h3 { font-size:17px; }
+  .chan p { margin-top:8px; font-size:13.5px; color:var(--mute); }
+
+  /* ---------- proof / honesty ---------- */
+  .proof { background: var(--side); color:#F0F2ED; padding: 56px; }
+  .proof .lbl { color:#A8AEA0; }
+  .proof h2 { color:#fff; margin-top:12px; font-size: clamp(24px,3vw,32px); }
+  .proof-grid { margin-top:32px; display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:rgba(255,255,255,.12); }
+  .proof-cell { background:#171A15; padding:20px; }
+  .proof-cell .n { font-family:var(--mono); font-size:26px; font-weight:800; color:var(--acc); }
+  .proof-cell .l { margin-top:6px; font-size:12.5px; color:#A8AEA0; }
+
+  /* ---------- pricing honesty ---------- */
+  .price-note { border:1px dashed var(--line); padding:24px 26px; background:var(--cell); font-size:14.5px; color:var(--mute); }
+  .price-note b { color:var(--ink); }
+
+  /* ---------- faq ---------- */
+  .faq-list { border-top:1px solid var(--line); }
+  .faq-item { border-bottom:1px solid var(--line); padding:20px 0; }
+  .faq-item .q { font-weight:700; font-size:16px; }
+  .faq-item .a { margin-top:8px; color:var(--mute); font-size:14.5px; max-width:66ch; }
+
+  /* ---------- final cta ---------- */
+  .cta-final { text-align:center; padding:80px 0 100px; }
+  .cta-final h2 { font-size:clamp(28px,4vw,42px); }
+  .cta-final .lead-s { margin-top:16px; color:var(--mute); font-size:17px; }
+  .cta-final .hero-cta { justify-content:center; margin-top:30px; }
+
+  footer { border-top:1px solid var(--line); padding:28px 0; font-family:var(--mono); font-size:12px; color:var(--micro); display:flex; justify-content:space-between; }
+
+  @media (max-width: 860px) {
+    .hero, .grid3, .flow, .chan-row, .proof-grid { grid-template-columns:1fr !important; }
+    .cell, .chan { border-right:none !important; }
+  }
+</style>
+
+<div class="topbar">
+  <div class="wrap topbar-in">
+    <div class="logo"><span class="sq"></span>РОСИЛКА</div>
+    <div class="topnav"><span>Каналы</span><span>Как работает</span><span>Статус</span><span>Вопросы</span></div>
+    <a class="btn btn-primary" href="https://t.me/rosilkabotglavniy_bot">Написать боту →</a>
+  </div>
+</div>
+
+<div class="ticker" aria-hidden="true">
+  <div class="track">
+    <span><b>Telegram</b> — боевой канал</span>
+    <span><b>MAX</b> — боевой канал</span>
+    <span><b>WhatsApp</b> — боевой канал</span>
+    <span>Роутинг по категориям — <b>20/20</b> тестов</span>
+    <span>Дедуп по 3 каналам — <b>11/11</b></span>
+    <span>Изоляция тенантов — <b>19/19</b></span>
+    <span><b>Telegram</b> — боевой канал</span>
+    <span><b>MAX</b> — боевой канал</span>
+    <span><b>WhatsApp</b> — боевой канал</span>
+    <span>Роутинг по категориям — <b>20/20</b> тестов</span>
+    <span>Дедуп по 3 каналам — <b>11/11</b></span>
+    <span>Изоляция тенантов — <b>19/19</b></span>
+  </div>
+</div>
+
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <div class="lbl"><span class="dot"></span>Рассыльщик заявок · мультитенант</div>
+      <h1>Заявка пришла в один чат — разошлась по всем нужным за секунды</h1>
+      <p class="lead">Свой Telegram-бот-кабинет для вашей конторы. Подключаете источник и группы сами — без разработчиков и без нас. Заявки с <code>#заявка</code> и <code>#свободнаятехника</code> летят по нужным группам автоматически, 24/7.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="https://t.me/rosilkabotglavniy_bot">Оформить кабинет →</a>
+        <a class="btn btn-ghost" href="#how">Как это работает</a>
+      </div>
+      <div class="hero-note">// без разработчика · подключение занимает 10 минут</div>
+    </div>
+    <div class="hero-panel">
+      <div class="hp-row"><span class="k">Каналы приёма</span><span class="v">Telegram, MAX, WhatsApp</span></div>
+      <div class="hp-row"><span class="k">Маршрутизация</span><span class="v">По категориям техники</span></div>
+      <div class="hp-row"><span class="k">Секреты аккаунтов</span><span class="v">Шифрование Fernet</span></div>
+      <div class="hp-row"><span class="k">Статус движка</span><span class="v live">Боевой, 3 канала</span></div>
+      <div class="hp-row"><span class="k">Онбординг</span><span class="v">Самостоятельный, через бота</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="head">
+      <div class="lbl"><span class="dot"></span>Как это работает</div>
+      <h2>Четыре шага — и рассылка работает сама</h2>
+    </div>
+    <div class="flow">
+      <div class="fstep"><span class="n">01</span><h3>Оформляете</h3><p>Пишете боту название конторы — кабинет создаётся автоматически, свой бот привязывается за минуту.</p></div>
+      <div class="fstep"><span class="n">02</span><h3>Подключаете каналы</h3><p>Логин по телефону в Telegram/MAX или код привязки в WhatsApp — прямо в кабинете, без нас.</p></div>
+      <div class="fstep"><span class="n">03</span><h3>Размечаете группы</h3><p>Каждая группа — своя категория техники. Тумблеры «привязана / общий пул / занята другой категорией».</p></div>
+      <div class="fstep"><span class="n">04</span><h3>Заявки летят сами</h3><p>Источник публикует заявку → движок ловит её → разносит по всем группам нужной категории.</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="head">
+      <div class="lbl"><span class="dot"></span>Каналы</div>
+      <h2>Один источник — три канала доставки</h2>
+      <p class="lead-s">Заявка приходит откуда угодно и уходит туда же, где сидят ваши подрядчики — не заставляем их переходить в новое приложение.</p>
+    </div>
+    <div class="chan-row">
+      <div class="chan"><div class="lbl">Telegram</div><h3>Логин + слушатель</h3><p>Телефон → код → 2FA. Слушает источник, шлёт в назначенные группы.</p></div>
+      <div class="chan"><div class="lbl">MAX</div><h3>Логин + слушатель</h3><p>Тот же сценарий подключения, что и в Telegram — растущая площадка без потери охвата.</p></div>
+      <div class="chan"><div class="lbl">WhatsApp</div><h3>Привязка по коду</h3><p>8-значный код в «Связанные устройства» — бот сам ловит подключение, без сканирования QR с чужого экрана.</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="head">
+      <div class="lbl"><span class="dot"></span>Что внутри</div>
+      <h2>Не просто пересылка — управляемая маршрутизация</h2>
+    </div>
+    <div class="grid3">
+      <div class="cell"><span class="idx">01</span><h3>Категории техники</h3><p>Группа привязана к одной категории — заявка на манипулятор не улетит в чат по автокранам.</p><span class="status live">РАБОТАЕТ</span></div>
+      <div class="cell"><span class="idx">02</span><h3>«Свободная техника»</h3><p>Отдельный режим отметки чатов под простаивающую технику — не мешает основному потоку заявок.</p><span class="status live">РАБОТАЕТ</span></div>
+      <div class="cell"><span class="idx">03</span><h3>Дедупликация</h3><p>Одна заявка из трёх каналов не превращается в три рассылки — движок узнаёт дубли.</p><span class="status live">РАБОТАЕТ</span></div>
+      <div class="cell"><span class="idx">04</span><h3>Изоляция контор</h3><p>Ваши аккаунты, ваши группы, ваши секреты — зашифрованы и не видны другим клиентам сервиса.</p><span class="status live">РАБОТАЕТ</span></div>
+      <div class="cell"><span class="idx">05</span><h3>Оплата подписки</h3><p>ЮKassa для разовых платежей — следующий шаг после текущего пилота.</p><span class="status soon">СКОРО</span></div>
+      <div class="cell"><span class="idx">06</span><h3>Прод-инфраструктура 24/7</h3><p>Перенос на VPS с мониторингом и авто-заменой забаненных аккаунтов.</p><span class="status soon">СКОРО</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="proof">
+      <div class="lbl">Честный статус</div>
+      <h2>Без «зайдёт живее всех живых» — вот что реально проверено</h2>
+      <div class="proof-grid">
+        <div class="proof-cell"><div class="n">19/19</div><div class="l">тестов фундамента: БД, шифрование, изоляция тенантов</div></div>
+        <div class="proof-cell"><div class="n">20/20</div><div class="l">тестов маршрутизации по категориям</div></div>
+        <div class="proof-cell"><div class="n">11/11</div><div class="l">тестов дедупликации по 3 каналам</div></div>
+        <div class="proof-cell"><div class="n">3</div><div class="l">канала доставки уже в боевом режиме</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="head">
+      <div class="lbl"><span class="dot"></span>Условия сейчас</div>
+      <h2>Пилотный этап — честно об оплате</h2>
+    </div>
+    <div class="price-note">
+      Автоматическая подписка через ЮKassa ещё в разработке. Сейчас подключение оформляется <b>вручную через бота</b> — договариваемся о цене на пилот лично, без скрытых условий. Кабинет и вся маршрутизация уже работают на боевых каналах.
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="head">
+      <div class="lbl"><span class="dot"></span>Вопросы</div>
+      <h2>Что обычно спрашивают</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item"><div class="q">Нужен ли программист, чтобы подключиться?</div><div class="a">Нет. Всё через диалог с ботом: название конторы, логин в мессенджеры, разметка групп — 10 минут своими руками.</div></div>
+      <div class="faq-item"><div class="q">Мои аккаунты и группы видны другим клиентам?</div><div class="a">Нет. Секреты аккаунтов зашифрованы (Fernet), данные каждой конторы изолированы по tenant_id — проверено 19 тестами фундамента.</div></div>
+      <div class="faq-item"><div class="q">Что если заявка придёт сразу в несколько каналов?</div><div class="a">Движок дедуплицирует — рассылка уйдёт один раз, не три.</div></div>
+      <div class="faq-item"><div class="q">Когда заработает автоматическая оплата?</div><div class="a">Сейчас пилот на ручных договорённостях. ЮKassa — следующая фаза, актуальный статус всегда виден в этом разделе.</div></div>
+    </div>
+  </section>
+
+  <section class="cta-final">
+    <div class="lbl"><span class="dot"></span>Начать</div>
+    <h2 style="margin-top:14px;">Подключите первый источник за 10 минут</h2>
+    <p class="lead-s">Без предоплаты на пилоте. Пишете боту — дальше он ведёт вас по шагам сам.</p>
+    <div class="hero-cta"><a class="btn btn-primary" href="https://t.me/rosilkabotglavniy_bot">Написать @rosilkabotglavniy_bot →</a></div>
+  </section>
+
+  <footer>
+    <span>Росилка — рассыльщик заявок</span>
+    <span>Один визуальный язык с ОКК/«Каскад» · v1 — 11.08.2026</span>
+  </footer>
+</div>

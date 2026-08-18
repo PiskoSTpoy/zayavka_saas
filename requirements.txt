@@ -1,0 +1,35 @@
+# --- Ядро SaaS ---
+aiogram==3.30.0           # главный и клиентские Telegram-боты (async, мультибот)
+SQLAlchemy==2.0.36         # ORM
+greenlet==3.1.1            # требуется для async-режима SQLAlchemy на Python 3.13
+aiosqlite==0.20.0          # async-драйвер SQLite (Postgres: asyncpg — меняется в .env)
+cryptography==44.0.0       # шифрование секретов клиентов (Fernet)
+python-dotenv==1.0.1       # чтение .env
+
+# --- Подключение аккаунтов-рассыльщиков ---
+telethon==1.38.1           # Telegram userbot (клиентские номера) + owner-userbot (BotFather)
+cryptg==0.5.0.post0        # быстрое шифрование для Telethon (иначе медленный Python-фолбэк)
+python-socks==2.5.3        # SOCKS5-прокси для Telethon (пул прокси, Фаза 3)
+qrcode==8.2                # QR-картинка для входа в Telegram по QR
+pillow==12.3.0             # рендер PNG для qrcode
+# MAX userbot (PyMax). 2.3.1 закрыла в АПСТРИМЕ три наши боевые болячки, которые
+# раньше лечились монки-патчами в max_adapter.py:
+#   2.1.2 — вход по НОВОМУ номеру («LoginResponse / profile / Field required»);
+#   2.1.3 — разбор неизвестных вложений (анимоджи роняли fetch_chats → 0 чатов),
+#           плюс корректный сброс состояния и отмена ping-задач при обрыве сети;
+#   2.3.1 — декодирование TCP-пакетов (LZ4 / Zstd), разбор профиля.
+# Патчи оставлены как страховка от регресса — они идемпотентны и тестами покрыты.
+# 2.3.1 -> 2.4.0 (17.08): MAX начал отбивать старых клиентов с ошибкой
+# "Приложение устарело" (client.unsupported-version) — в 2.3.1 зашит список
+# версий приложения не выше 26.14.1, а MAX требует свежее. Обновляется само
+# раз в сутки, см. app/engine/max_autoupdate.py.
+maxapi-python==2.4.0
+# WhatsApp — это Node/Baileys воркер (app/engine/wa_worker/, свой package.json,
+#   ставится `npm install` в той папке). В Python-зависимостях его нет.
+
+# --- Оплата ---
+yookassa==3.5.0            # ЮKassa (разовые платежи; автосписание — при ИП)
+
+# --- Прочее ---
+aiohttp>=3.10              # HTTP-мост к WhatsApp/локальным воркерам (как в форвардере)
+openpyxl>=3.1

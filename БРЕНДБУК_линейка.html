@@ -1,0 +1,182 @@
+<title>Брендбук — единый стиль продуктовой линейки</title>
+<style>
+  :root {
+    --bg:#F6F7F3; --cell:#FFFFFF; --ink:#111310; --mute:#565B52; --micro:#62675C;
+    --line:rgba(17,19,16,.14); --line-soft:rgba(17,19,16,.08);
+    --acc:#A8E10C; --acc-ink:#3E6900; --side:#101210;
+    --mono:ui-monospace,"JetBrains Mono",Consolas,"Cascadia Mono",Menlo,monospace;
+    --sans:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  :root[data-theme="dark"] {
+    --bg:#0E100D; --cell:#171A15; --ink:#F0F2ED; --mute:#A8AEA0; --micro:#8C9284;
+    --line:rgba(240,242,237,.16); --line-soft:rgba(240,242,237,.08);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg:#0E100D; --cell:#171A15; --ink:#F0F2ED; --mute:#A8AEA0; --micro:#8C9284;
+      --line:rgba(240,242,237,.16); --line-soft:rgba(240,242,237,.08);
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans); font-size:16.5px; line-height:1.6; -webkit-font-smoothing:antialiased; }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 26px 130px; }
+  h1,h2,h3 { margin:0; font-weight:800; letter-spacing:-.02em; text-wrap:balance; }
+  p { margin:0; }
+  code { font-family:var(--mono); background:var(--line-soft); padding:2px 6px; border-radius:4px; font-size:.9em; }
+  .lbl { font-family:var(--mono); font-size:11.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--acc-ink); font-weight:700; }
+  .lbl .dot { display:inline-block; width:6px; height:6px; background:var(--acc); margin-right:8px; }
+  section { padding:80px 0; border-bottom:1px solid var(--line); }
+  section:last-of-type { border-bottom:none; }
+  .lead { font-size:18.5px; color:var(--mute); max-width:68ch; }
+  .head { display:flex; align-items:baseline; justify-content:space-between; gap:24px; margin-bottom:40px; flex-wrap:wrap; }
+  .head h2 { font-size:clamp(28px,4vw,40px); }
+  .head .num { font-family:var(--mono); font-size:13px; color:var(--micro); }
+
+  .cover-meta { display:flex; justify-content:space-between; font-family:var(--mono); font-size:12px; letter-spacing:.08em; color:var(--micro); text-transform:uppercase; padding:44px 0 56px; }
+  .cover-title { font-size:clamp(38px,6.5vw,72px); line-height:1.02; padding-bottom:60px; }
+  .cover-title .hi { color:var(--acc-ink); }
+
+  /* family lockups */
+  .family-grid { display:grid; grid-template-columns:repeat(2,1fr); border:1px solid var(--line); }
+  .fam-cell { background:var(--cell); padding:56px 30px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px; border-right:1px solid var(--line); text-align:center; }
+  .fam-cell:last-child { border-right:none; }
+  .fam-cell svg, .fam-cell .sq { width:52px; height:52px; }
+  .fam-cell .sq { background:var(--acc); }
+  .fam-cell .word { font-size:26px; font-weight:800; }
+  .fam-cell .role { font-family:var(--mono); font-size:11.5px; color:var(--micro); text-transform:uppercase; letter-spacing:.06em; }
+
+  /* construction rule (shared) */
+  .rule-grid { display:grid; grid-template-columns:repeat(4,1fr); border:1px solid var(--line); margin-top:32px; }
+  .rule-cell { background:var(--cell); padding:22px 20px; border-right:1px solid var(--line); }
+  .rule-cell:last-child { border-right:none; }
+  .rule-cell .n { font-family:var(--mono); font-size:11px; color:var(--acc-ink); }
+  .rule-cell p { margin-top:8px; font-size:13.5px; color:var(--mute); }
+
+  /* safe zone */
+  .safe-zone-box { position:relative; border:1px solid var(--line); background:var(--cell); aspect-ratio:2.2; display:flex; align-items:center; justify-content:center; gap:60px; }
+  .safe-zone-box svg.mk { width:80px; }
+  .tick { position:absolute; width:16px; height:16px; opacity:.5; }
+  .tick.tl { top:12px; left:12px; border-top:1px solid var(--ink); border-left:1px solid var(--ink); }
+  .tick.tr { top:12px; right:12px; border-top:1px solid var(--ink); border-right:1px solid var(--ink); }
+  .tick.bl { bottom:12px; left:12px; border-bottom:1px solid var(--ink); border-left:1px solid var(--ink); }
+  .tick.br { bottom:12px; right:12px; border-bottom:1px solid var(--ink); border-right:1px solid var(--ink); }
+
+  /* dont grid */
+  .dont-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); margin-top:32px; }
+  .dont-cell { background:var(--cell); aspect-ratio:1.5; display:flex; align-items:center; justify-content:center; position:relative; }
+  .dont-cell svg { width:26%; }
+  .dont-cell .cap { position:absolute; bottom:10px; left:12px; right:12px; font-family:var(--mono); font-size:10.5px; color:var(--micro); }
+
+  /* palette */
+  .swatches { display:grid; grid-template-columns:repeat(4,1fr); border:1px solid var(--line); }
+  .swatch { padding:26px 18px; min-height:210px; display:flex; flex-direction:column; justify-content:space-between; border-right:1px solid var(--line); }
+  .swatch:last-child { border-right:none; }
+  .swatch .name { font-family:var(--mono); font-size:14px; font-weight:700; }
+  .swatch .pct { font-family:var(--mono); font-size:11.5px; opacity:.8; }
+  .swatch .codes { font-family:var(--mono); font-size:10.8px; opacity:.85; line-height:1.85; }
+  .status-row { display:flex; gap:1px; margin-top:1px; background:var(--line); border:1px solid var(--line); border-top:none; }
+  .status-c { flex:1; padding:16px; font-family:var(--mono); font-size:12px; text-align:center; }
+
+  /* typography */
+  .type-block { display:grid; gap:1px; background:var(--line); border:1px solid var(--line); }
+  .type-row { background:var(--cell); padding:30px 32px; }
+  .type-row .role { font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--acc-ink); margin-bottom:14px; }
+  .type-row .sample-h { font-size:34px; line-height:1.15; font-weight:800; }
+  .type-row .sample-b { font-size:16px; color:var(--mute); max-width:64ch; }
+  .type-row .sample-m { font-family:var(--mono); font-size:14.5px; color:var(--mute); }
+  .type-row .meta { margin-top:12px; font-size:13px; color:var(--micro); }
+
+  /* future product template */
+  .template-note { border:1px dashed var(--line); background:var(--cell); padding:26px 28px; font-size:14.5px; color:var(--mute); margin-top:24px; }
+  .template-note b { color:var(--ink); }
+
+  footer { padding:56px 0 0; text-align:center; font-family:var(--mono); font-size:12px; color:var(--micro); }
+
+  @media (max-width:800px) {
+    .family-grid, .rule-grid, .swatches, .dont-grid { grid-template-columns:1fr !important; }
+    .fam-cell, .rule-cell, .swatch { border-right:none !important; border-bottom:1px solid var(--line); }
+    .safe-zone-box { flex-direction:column; gap:24px; aspect-ratio:auto; padding:32px 0; }
+    .cover-meta { flex-direction:column; gap:6px; }
+  }
+</style>
+
+<div class="wrap">
+
+  <div class="cover-meta"><span>Брендбук</span><span>Единый стиль — продуктовая линейка</span><span>Обновлено 11.08.2026</span></div>
+  <h1 class="cover-title">Одна система <span class="hi">·</span> любое число продуктов</h1>
+
+  <section id="family">
+    <div class="head"><h2>Семья знаков</h2><span class="num">01</span></div>
+    <p class="lead" style="margin-bottom:32px;">Один принцип конструкции, разная форма под тему продукта. Каскад — простой лаймовый квадрат (уже в коде, не менять). Росилка — «Разветвление» (один источник → три канала). Следующий продукт получает свою форму по тем же правилам ниже.</p>
+    <div class="family-grid">
+      <div class="fam-cell">
+        <span class="sq"></span>
+        <div class="word">КАСКАД</div>
+        <div class="role">Речевая аналитика · эталон стиля</div>
+      </div>
+      <div class="fam-cell">
+        <svg viewBox="0 0 100 100" fill="none"><path d="M15 50 H45" stroke="#A8E10C" stroke-width="9" stroke-linecap="round"/><path d="M45 50 L80 20" stroke="#A8E10C" stroke-width="9" stroke-linecap="round"/><path d="M45 50 L80 50" stroke="#A8E10C" stroke-width="9" stroke-linecap="round"/><path d="M45 50 L80 80" stroke="#A8E10C" stroke-width="9" stroke-linecap="round"/></svg>
+        <div class="word">РОСИЛКА</div>
+        <div class="role">Рассыльщик заявок</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="construction">
+    <div class="head"><h2>Правила конструкции знака</h2><span class="num">02</span></div>
+    <div class="rule-grid">
+      <div class="rule-cell"><span class="n">01</span><p>Только один цвет — лайм <code>#A8E10C</code>. Знак никогда не многоцветный и не в градиенте.</p></div>
+      <div class="rule-cell"><span class="n">02</span><p>Только геометрия: линии, квадраты, простые фигуры. Никаких иллюстраций, никаких «характеров».</p></div>
+      <div class="rule-cell"><span class="n">03</span><p>Форма отражает МЕХАНИКУ продукта буквально — не метафору, не настроение. Разветвление = маршрутизация.</p></div>
+      <div class="rule-cell"><span class="n">04</span><p>Никаких теней, объёма, обводок с эффектами. Плоско, как весь остальной интерфейс.</p></div>
+    </div>
+    <div class="safe-zone-box">
+      <span class="tick tl"></span><span class="tick tr"></span><span class="tick bl"></span><span class="tick br"></span>
+      <span class="sq" style="width:64px;height:64px;background:#A8E10C;"></span>
+      <svg class="mk" viewBox="0 0 100 100" fill="none"><path d="M15 50 H45" stroke="#A8E10C" stroke-width="9" stroke-linecap="round"/><path d="M45 50 L80 20" stroke="#A8E10C" stroke-width="9" stroke-linecap="round"/><path d="M45 50 L80 50" stroke="#A8E10C" stroke-width="9" stroke-linecap="round"/><path d="M45 50 L80 80" stroke="#A8E10C" stroke-width="9" stroke-linecap="round"/></svg>
+    </div>
+  </section>
+
+  <section id="dont">
+    <div class="head"><h2>Недопустимо ни для одного знака линейки</h2><span class="num">03</span></div>
+    <div class="dont-grid">
+      <div class="dont-cell"><svg viewBox="0 0 100 100"><path d="M15 50 H45" stroke="#565B52" stroke-width="9" stroke-linecap="round"/><path d="M45 50 L80 20" stroke="#565B52" stroke-width="9" stroke-linecap="round"/><path d="M45 50 L80 50" stroke="#565B52" stroke-width="9" stroke-linecap="round"/><path d="M45 50 L80 80" stroke="#565B52" stroke-width="9" stroke-linecap="round"/></svg><span class="cap">// перекрашивать вне лайма</span></div>
+      <div class="dont-cell"><svg viewBox="0 0 100 100" style="transform:scaleY(.55)"><path d="M15 50 H45" stroke="#A8E10C" stroke-width="9" stroke-linecap="round"/><path d="M45 50 L80 20" stroke="#A8E10C" stroke-width="9" stroke-linecap="round"/><path d="M45 50 L80 50" stroke="#A8E10C" stroke-width="9" stroke-linecap="round"/><path d="M45 50 L80 80" stroke="#A8E10C" stroke-width="9" stroke-linecap="round"/></svg><span class="cap">// искажать пропорции</span></div>
+      <div class="dont-cell" style="filter:drop-shadow(4px 4px 0 rgba(0,0,0,.25));"><svg viewBox="0 0 100 100"><path d="M15 50 H45" stroke="#A8E10C" stroke-width="9" stroke-linecap="round"/><path d="M45 50 L80 20" stroke="#A8E10C" stroke-width="9" stroke-linecap="round"/><path d="M45 50 L80 50" stroke="#A8E10C" stroke-width="9" stroke-linecap="round"/><path d="M45 50 L80 80" stroke="#A8E10C" stroke-width="9" stroke-linecap="round"/></svg><span class="cap">// добавлять тень, объём, блик</span></div>
+    </div>
+  </section>
+
+  <section id="palette">
+    <div class="head"><h2>Палитра — общая для всех продуктов</h2><span class="num">04</span></div>
+    <div class="swatches">
+      <div class="swatch" style="background:#F6F7F3; color:#111310;"><div><div class="name">Фон</div><div class="pct">55%</div></div><div class="codes">HEX F6F7F3<br>RGB 246 247 243<br>CMYK 0 0 2 3</div></div>
+      <div class="swatch" style="background:#111310; color:#F6F7F3;"><div><div class="name">Чернила</div><div class="pct">20%</div></div><div class="codes">HEX 111310<br>RGB 17 19 16<br>CMYK 11 0 16 93</div></div>
+      <div class="swatch" style="background:#A8E10C; color:#16210A;"><div><div class="name">Лайм — единственный акцент</div><div class="pct">15%</div></div><div class="codes">HEX A8E10C<br>RGB 168 225 12<br>CMYK 25 0 95 12</div></div>
+      <div class="swatch" style="background:#101210; color:#F6F7F3;"><div><div class="name">Сайдбар / тёмные блоки</div><div class="pct">10%</div></div><div class="codes">HEX 101210<br>RGB 16 18 16<br>CMYK 11 0 11 93</div></div>
+    </div>
+    <div class="status-row">
+      <div class="status-c" style="background:#E6F6C8; color:#3E6900;">OK · E6F6C8/3E6900</div>
+      <div class="status-c" style="background:#FDEBC8; color:#8A5A00;">WARN · FDEBC8/8A5A00</div>
+      <div class="status-c" style="background:#FBDCD7; color:#A02318;">RISK · FBDCD7/A02318</div>
+      <div class="status-c" style="background:#EAECE6; color:#565B52;">MUTE · EAECE6/565B52</div>
+    </div>
+  </section>
+
+  <section id="type">
+    <div class="head"><h2>Типографика — общая для всех продуктов</h2><span class="num">05</span></div>
+    <div class="type-block">
+      <div class="type-row"><span class="role">Sans — Inter (заголовки и текст)</span><div class="sample-h">Одна система — любое число продуктов</div><div class="meta"><code>Inter, -apple-system, "Segoe UI", Roboto, sans-serif</code></div></div>
+      <div class="type-row"><span class="role">Body</span><div class="sample-b">Каждый новый продукт получает свой знак по общим правилам конструкции — форма меняется, система нет.</div></div>
+      <div class="type-row"><span class="role">Mono — JetBrains Mono (теги, статусы, метки)</span><div class="sample-m">01 / СЕМЬЯ ЗНАКОВ · РАБОТАЕТ · СКОРО</div><div class="meta"><code>ui-monospace, "JetBrains Mono", Consolas, "Cascadia Mono", Menlo, monospace</code></div></div>
+    </div>
+  </section>
+
+  <section id="next">
+    <div class="head"><h2>Следующий продукт линейки</h2><span class="num">06</span></div>
+    <div class="template-note">
+      Чтобы добавить продукт в семью: 1) взять токены палитры и типографики этой страницы без изменений; 2) придумать ОДНУ геометрическую форму, буквально отражающую механику продукта (как «Разветвление» = маршрутизация); 3) прогнать знак через раздел «Недопустимо» — если что-то из списка нарушено, форма не подходит; 4) добавить лендинг в этот же mono-тег-раздельный ритм секций. <b>Имени для всей линейки пока нет</b> — при появлении названия впишется на титульные страницы паспорта и брендбука.
+    </div>
+  </section>
+
+  <footer>Брендбук · Единый стиль продуктовой линейки · v1 — 11.08.2026 · см. также «Паспорт бренда»</footer>
+</div>
